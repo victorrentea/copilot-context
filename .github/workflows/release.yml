@@ -1,0 +1,45 @@
+name: release
+
+# Tests, then — on main — publishes the version in package.json to the VS Code Marketplace
+# when that version is not there yet: publishing is "bump the version, push".
+# No secret: Trusted Publishing lets this workflow, by its filename, publish for the
+# victor-rentea publisher over OIDC, so renaming this file breaks the policy set on the
+# publisher's Trusted Publishing tab.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get install -y sqlite3
+      - run: npm test
+
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: VS Code Marketplace
+        run: |
+          set -e
+          want=$(node -p "require('./package.json').version")
+          have=$(npx --yes @vscode/vsce show victor-rentea.copilot-context --json 2>/dev/null \
+                 | node -e "let s='';process.stdin.on('data',c=>s+=c).on('end',()=>{try{console.log(JSON.parse(s).versions[0].version)}catch{console.log('')}})")
+          if [ "$want" = "$have" ]; then echo "Marketplace already has $want"; exit 0; fi
+          mkdir -p dist
+          npx --yes @vscode/vsce package --no-dependencies -o dist/copilot-context.vsix
+          npx --yes @vscode/vsce publish --packagePath dist/copilot-context.vsix --oidc

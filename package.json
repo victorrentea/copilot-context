@@ -1,0 +1,69 @@
+{
+  "name": "copilot-context",
+  "publisher": "victor-rentea",
+  "displayName": "Copilot Loaded Context",
+  "description": "One click in the Chat view's ⋯ menu shows the exact text the open Copilot chat sent to the model: system prompt by section, custom instructions, skills, every user message, tool call and result — read from Copilot's own session log.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/victorrentea/copilot-context.git"
+  },
+  "homepage": "https://github.com/victorrentea/copilot-context#readme",
+  "bugs": {
+    "url": "https://github.com/victorrentea/copilot-context/issues"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "copilot",
+    "context",
+    "system prompt",
+    "agent",
+    "debug"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilotContext.show",
+        "title": "Show Loaded Context",
+        "category": "Copilot Context"
+      },
+      {
+        "command": "copilotContext.pick",
+        "title": "Show Loaded Context of Session…",
+        "category": "Copilot Context"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "copilotContext.show",
+          "when": "view == workbench.panel.chat.view.copilot",
+          "group": "4_logs@1"
+        },
+        {
+          "command": "copilotContext.pick",
+          "when": "view == workbench.panel.chat.view.copilot",
+          "group": "4_logs@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies -o dist/copilot-context.vsix"
+  }
+}
