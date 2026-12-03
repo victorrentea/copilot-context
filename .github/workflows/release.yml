@@ -37,9 +37,9 @@ jobs:
         run: |
           set -e
           want=$(node -p "require('./package.json').version")
-          have=$(npx --yes @vscode/vsce show victor-rentea.copilot-context --json 2>/dev/null \
+          have=$(npx --yes @vscode/vsce show victor-rentea.copilot-loaded-context --json 2>/dev/null \
                  | node -e "let s='';process.stdin.on('data',c=>s+=c).on('end',()=>{try{console.log(JSON.parse(s).versions[0].version)}catch{console.log('')}})")
           if [ "$want" = "$have" ]; then echo "Marketplace already has $want"; exit 0; fi
           mkdir -p dist
-          npx --yes @vscode/vsce package --no-dependencies -o dist/copilot-context.vsix
-          npx --yes @vscode/vsce publish --packagePath dist/copilot-context.vsix --oidc
+          npx --yes @vscode/vsce package --no-dependencies -o dist/copilot-loaded-context.vsix
+          npx --yes @vscode/vsce publish --packagePath dist/copilot-loaded-context.vsix --oidc

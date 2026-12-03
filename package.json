@@ -1,5 +1,5 @@
 {
-  "name": "copilot-context",
+  "name": "copilot-loaded-context",
   "publisher": "victor-rentea",
   "displayName": "Copilot Loaded Context",
   "description": "One click in the Chat view's ⋯ menu shows the exact text the open Copilot chat sent to the model: system prompt by section, custom instructions, skills, every user message, tool call and result — read from Copilot's own session log.",
@@ -64,6 +64,6 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "package": "npx --yes @vscode/vsce package --no-dependencies -o dist/copilot-context.vsix"
+    "package": "npx --yes @vscode/vsce package --no-dependencies -o dist/copilot-loaded-context.vsix"
   }
 }
